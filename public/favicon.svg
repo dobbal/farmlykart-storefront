@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="128" height="128">
+  <defs>
+    <linearGradient id="farmlyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <!-- Background Rounded Shield -->
+  <rect width="94" height="94" x="3" y="3" rx="24" fill="url(#farmlyGrad)"/>
+  
+  <!-- Stylized Shopping Basket & Sprout Motif -->
+  <!-- Sprout leaves -->
+  <path d="M 50 20 C 50 20, 68 22, 68 36 C 68 46, 54 48, 50 56 C 46 48, 32 46, 32 36 C 32 22, 50 20, 50 20 Z" fill="url(#leafGrad)"/>
+  <path d="M 50 26 L 50 54" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 50 36 C 56 32, 62 33, 62 33" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <path d="M 50 42 C 44 38, 38 39, 38 39" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+  <!-- Cart / Basket Base -->
+  <path d="M 26 56 L 74 56 C 76 56, 78 58, 77.5 60 L 73 76 C 72 80, 68 83, 64 83 L 36 83 C 32 83, 28 80, 27 76 L 22.5 60 C 22 58, 24 56, 26 56 Z" fill="#ffffff" fill-opacity="0.95"/>
+  
+  <!-- Basket grid weave accents -->
+  <line x1="38" y1="62" x2="38" y2="77" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="50" y1="62" x2="50" y2="77" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="62" y1="62" x2="62" y2="77" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="30" y1="69" x2="70" y2="69" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,8 @@
+[functions.sync-google-sheet]
+verify_jwt = false
+
+[functions.notify-store-manager]
+verify_jwt = false
+
+[functions.checkout-payment]
+verify_jwt = false

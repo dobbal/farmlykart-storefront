@@ -1,0 +1,8 @@
+{
+  "name": "FarmlyKart",
+  "description": "Multi-store grocery e-commerce platform connecting farmer cooperatives and local stores directly to customers with UPI checkout, Google Sheets catalog sync, and delivery partner tracking.",
+  "permissions": [],
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
