@@ -27,7 +27,7 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
       <div className="relative aspect-square w-full shrink-0 overflow-hidden bg-gray-50">
         {product.image_url ? (
           <img
-            src={product.image_url}
+            src={`${product.image_url}?v=1`}
             alt={product.name}
             loading="lazy"
             decoding="async"
@@ -63,9 +63,8 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
           aria-label={t('nav.saved')}
         >
           <Heart
-            className={`h-3.5 w-3.5 transition-all duration-200 ${
-              wishlisted ? 'fill-rose-500 text-rose-500 scale-110' : 'text-gray-500'
-            }`}
+            className={`h-3.5 w-3.5 transition-all duration-200 ${wishlisted ? 'fill-rose-500 text-rose-500 scale-110' : 'text-gray-500'
+              }`}
           />
         </button>
       </div>
@@ -98,11 +97,10 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
               showToast(`${product.name} - ${t('product.added')}`);
             }}
             disabled={outOfStock}
-            className={`flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl transition-all duration-200 active:scale-90 ${
-              inCart
+            className={`flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl transition-all duration-200 active:scale-90 ${inCart
                 ? 'bg-emerald-600 text-white shadow-xs hover:bg-emerald-700'
                 : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100 hover:scale-105'
-            } ${outOfStock ? 'opacity-40 cursor-not-allowed' : ''}`}
+              } ${outOfStock ? 'opacity-40 cursor-not-allowed' : ''}`}
             aria-label={t('product.addToCart')}
           >
             {inCart ? <Check className="h-4 w-4 stroke-[2.5]" /> : <Plus className="h-4 w-4 stroke-[2.5]" />}

@@ -176,9 +176,8 @@ export function AmazonHeroBannerCarousel({
     >
       {/* Active Slide Presentation */}
       <div
-        className={`relative flex flex-col sm:flex-row items-center justify-between min-h-[220px] sm:min-h-[200px] p-5 sm:p-6 text-white transition-all duration-500 bg-gradient-to-br ${
-          currentSlide.gradient || 'from-emerald-700 via-teal-800 to-gray-900'
-        }`}
+        className={`relative flex flex-col sm:flex-row items-center justify-between min-h-[220px] sm:min-h-[200px] p-5 sm:p-6 text-white transition-all duration-500 bg-gradient-to-br ${currentSlide.gradient || 'from-emerald-700 via-teal-800 to-gray-900'
+          }`}
         style={currentSlide.bgColor && !currentSlide.gradient ? { backgroundColor: currentSlide.bgColor } : undefined}
       >
         {/* Amazon-style Ambient Lighting */}
@@ -251,7 +250,7 @@ export function AmazonHeroBannerCarousel({
         <div className="relative z-10 shrink-0 mt-3 sm:mt-0 flex justify-center w-full sm:w-auto">
           <div className="relative h-28 w-28 sm:h-36 sm:w-36 rounded-2xl bg-white p-1.5 shadow-xl border-2 border-white/40 overflow-hidden transform group-hover:scale-103 transition-transform duration-300">
             <img
-              src={currentSlide.imageUrl}
+              src={`${currentSlide.imageUrl}?v=1`}
               alt={currentSlide.title}
               className="h-full w-full object-cover rounded-xl"
               loading="eager"
@@ -297,11 +296,10 @@ export function AmazonHeroBannerCarousel({
               key={idx}
               type="button"
               onClick={() => setCurrentIndex(idx)}
-              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                idx === currentIndex
+              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${idx === currentIndex
                   ? 'w-6 bg-white shadow-xs'
                   : 'w-1.5 bg-white/50 hover:bg-white/80'
-              }`}
+                }`}
               aria-label={`Go to slide ${idx + 1}`}
             />
           ))}

@@ -690,18 +690,16 @@ export function CheckoutPage() {
         ].map((s, i) => (
           <div key={s.key} className="flex items-center gap-2">
             <div
-              className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold transition-colors ${
-                step === s.key || (step === 'confirmed' && s.key === 'payment')
-                  ? 'bg-emerald-600 text-white'
-                  : 'bg-gray-100 text-gray-400'
-              }`}
+              className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold transition-colors ${step === s.key || (step === 'confirmed' && s.key === 'payment')
+                ? 'bg-emerald-600 text-white'
+                : 'bg-gray-100 text-gray-400'
+                }`}
             >
               {i + 1}
             </div>
             <span
-              className={`text-xs font-medium ${
-                step === s.key ? 'text-emerald-600' : 'text-gray-400'
-              }`}
+              className={`text-xs font-medium ${step === s.key ? 'text-emerald-600' : 'text-gray-400'
+                }`}
             >
               {s.label}
             </span>
@@ -771,11 +769,10 @@ export function CheckoutPage() {
                   setAuthNotice(null);
                   setOtpSent(false);
                 }}
-                className={`rounded-lg py-2 text-xs font-bold transition-all ${
-                  authMode === tab.id
-                    ? 'bg-white text-emerald-700 shadow-2xs'
-                    : 'text-gray-500 hover:text-gray-700'
-                }`}
+                className={`rounded-lg py-2 text-xs font-bold transition-all ${authMode === tab.id
+                  ? 'bg-white text-emerald-700 shadow-2xs'
+                  : 'text-gray-500 hover:text-gray-700'
+                  }`}
               >
                 {tab.label}
               </button>
@@ -1110,11 +1107,10 @@ export function CheckoutPage() {
                       key={prov.id}
                       type="button"
                       onClick={() => setSelectedProvider(prov.id)}
-                      className={`w-full text-left rounded-xl border p-3 transition-all flex items-center justify-between gap-2 ${
-                        isSelected
-                          ? 'border-emerald-500 bg-emerald-50/70 ring-2 ring-emerald-500/20'
-                          : 'border-gray-200 bg-white hover:bg-gray-50'
-                      }`}
+                      className={`w-full text-left rounded-xl border p-3 transition-all flex items-center justify-between gap-2 ${isSelected
+                        ? 'border-emerald-500 bg-emerald-50/70 ring-2 ring-emerald-500/20'
+                        : 'border-gray-200 bg-white hover:bg-gray-50'
+                        }`}
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 flex-wrap">
@@ -1131,13 +1127,12 @@ export function CheckoutPage() {
                           )}
                         </div>
                         <p className="text-[11px] text-gray-500 truncate mt-0.5">
-                          {prov.supportedMethods.join(' • ')}
+                          {(prov.supportedMethods ?? []).join(' • ')}
                         </p>
                       </div>
                       <span
-                        className={`h-4 w-4 rounded-full border-2 shrink-0 flex items-center justify-center ${
-                          isSelected ? 'border-emerald-600 bg-emerald-600' : 'border-gray-300'
-                        }`}
+                        className={`h-4 w-4 rounded-full border-2 shrink-0 flex items-center justify-center ${isSelected ? 'border-emerald-600 bg-emerald-600' : 'border-gray-300'
+                          }`}
                       >
                         {isSelected && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
                       </span>
@@ -1167,7 +1162,7 @@ export function CheckoutPage() {
                     )}
                   </div>
                   <p className="text-[11px] text-gray-500">
-                    {activeProviderStatus?.supportedMethods.join(', ') ||
+                    {(activeProviderStatus?.supportedMethods ?? []).join(', ') ||
                       'UPI (GPay, PhonePe, Paytm), Cards, NetBanking & Wallets'}
                   </p>
                 </div>
@@ -1281,10 +1276,12 @@ export function CheckoutPage() {
                   </p>
                   <p className="text-amber-800 leading-relaxed">
                     Platform Admins should add the required API keys (
-                    {activeProviderStatus.envChecklist
-                      .filter((i) => i.required)
-                      .map((i) => i.key)
-                      .join(', ')}
+                    {Array.isArray(activeProviderStatus?.envChecklist)
+                      ? activeProviderStatus.envChecklist
+                        .filter((i) => i.required)
+                        .map((i) => i.key)
+                        .join(', ')
+                      : 'RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET'}
                     ) in server <strong>Settings &rarr; Secrets</strong> and test the connection in{' '}
                     <strong>Admin Portal &rarr; API Integrations</strong>.
                   </p>
@@ -1426,11 +1423,10 @@ export function CheckoutPage() {
                       Your Order Confirmation Receipt
                     </p>
                     <span
-                      className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
-                        customerNotifications.email.status === 'sent' || customerNotifications.whatsapp.status === 'sent'
-                          ? 'bg-teal-600 text-white'
-                          : 'bg-teal-100 text-teal-800'
-                      }`}
+                      className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${customerNotifications.email.status === 'sent' || customerNotifications.whatsapp.status === 'sent'
+                        ? 'bg-teal-600 text-white'
+                        : 'bg-teal-100 text-teal-800'
+                        }`}
                     >
                       {customerNotifications.email.status === 'sent' || customerNotifications.whatsapp.status === 'sent'
                         ? 'Auto-Sent'
@@ -1469,13 +1465,12 @@ export function CheckoutPage() {
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <p className="font-bold text-emerald-950">Store Manager WhatsApp Alert</p>
                     <span
-                      className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
-                        notificationResult?.whatsapp.status === 'sent'
-                          ? 'bg-emerald-600 text-white'
-                          : notificationResult?.whatsapp.status === 'disabled'
-                            ? 'bg-gray-200 text-gray-600'
-                            : 'bg-emerald-100 text-emerald-800'
-                      }`}
+                      className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${notificationResult?.whatsapp.status === 'sent'
+                        ? 'bg-emerald-600 text-white'
+                        : notificationResult?.whatsapp.status === 'disabled'
+                          ? 'bg-gray-200 text-gray-600'
+                          : 'bg-emerald-100 text-emerald-800'
+                        }`}
                     >
                       {notificationResult?.whatsapp.status === 'sent'
                         ? 'Auto-Sent'
@@ -1524,13 +1519,12 @@ export function CheckoutPage() {
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <p className="font-bold text-blue-900">Store Manager Email Alert</p>
                     <span
-                      className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
-                        notificationResult?.email.status === 'sent'
-                          ? 'bg-blue-600 text-white'
-                          : notificationResult?.email.status === 'disabled'
-                            ? 'bg-gray-200 text-gray-600'
-                            : 'bg-blue-100 text-blue-800'
-                      }`}
+                      className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${notificationResult?.email.status === 'sent'
+                        ? 'bg-blue-600 text-white'
+                        : notificationResult?.email.status === 'disabled'
+                          ? 'bg-gray-200 text-gray-600'
+                          : 'bg-blue-100 text-blue-800'
+                        }`}
                     >
                       {notificationResult?.email.status === 'sent'
                         ? 'Auto-Sent'

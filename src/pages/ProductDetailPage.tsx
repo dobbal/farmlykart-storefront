@@ -102,7 +102,7 @@ export function ProductDetailPage() {
         <div className="relative overflow-hidden rounded-3xl bg-gray-50 aspect-square">
           {product.image_url ? (
             <img
-              src={product.image_url}
+              src={`${product.image_url}?v=1`}
               alt={product.name}
               className="h-full w-full object-cover"
             />
@@ -121,9 +121,8 @@ export function ProductDetailPage() {
             className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 shadow-sm backdrop-blur-sm transition-all duration-200 hover:scale-110 active:scale-95"
           >
             <Heart
-              className={`h-5 w-5 transition-all duration-200 ${
-                wishlisted ? 'fill-rose-500 text-rose-500 scale-110' : 'text-gray-500'
-              }`}
+              className={`h-5 w-5 transition-all duration-200 ${wishlisted ? 'fill-rose-500 text-rose-500 scale-110' : 'text-gray-500'
+                }`}
             />
           </button>
         </div>

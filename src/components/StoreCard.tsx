@@ -57,11 +57,10 @@ export function StoreCard({
   return (
     <>
       <div
-        className={`card-hover group overflow-hidden cursor-pointer relative transition-all ${
-          isSelected
-            ? 'ring-2 ring-emerald-600 border-emerald-400 bg-emerald-50/20'
-            : 'hover:border-emerald-200'
-        }`}
+        className={`card-hover group overflow-hidden cursor-pointer relative transition-all ${isSelected
+          ? 'ring-2 ring-emerald-600 border-emerald-400 bg-emerald-50/20'
+          : 'hover:border-emerald-200'
+          }`}
         onClick={handleCardClick}
       >
         {isSelected && (
@@ -73,7 +72,7 @@ export function StoreCard({
         <div className="relative h-24 overflow-hidden bg-gradient-to-br from-emerald-500 to-teal-600">
           {store.banner_url ? (
             <img
-              src={store.banner_url}
+              src={`${store.banner_url}?v=1`}
               alt={store.name}
               className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
             />
@@ -107,17 +106,20 @@ export function StoreCard({
             {/* Logo */}
             <div className="-mt-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border-3 border-white bg-gradient-to-br from-emerald-50 to-emerald-100 text-2xl font-bold text-emerald-600 shadow-md transition-transform duration-300 group-hover:scale-105">
               {store.logo_url ? (
-                <img src={store.logo_url} alt={store.name} className="h-full w-full rounded-2xl object-cover" />
+                <img
+                  src={`${store.logo_url}?v=1`}
+                  alt={store.name}
+                  className="h-full w-full rounded-2xl object-cover"
+                />
               ) : (
                 store.name[0]
               )}
             </div>
 
-            <div className="flex-1 min-w-0 pt-1">
-              <h3 className="font-extrabold text-gray-900 truncate transition-colors group-hover:text-emerald-700">
-                {store.name}
-              </h3>
-              
+            <div className="flex-1 min-w-0 pt-1">              <h3 className="font-extrabold text-gray-900 truncate transition-colors group-hover:text-emerald-700">
+              {store.name}
+            </h3>
+
               {/* Highlighted City & Location Badge */}
               <div className="mt-1 flex items-center gap-1.5 flex-wrap">
                 <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-800 border border-emerald-200">
